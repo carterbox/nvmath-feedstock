@@ -104,6 +104,7 @@ outputs:
         - examples/sparse
         - examples/tensor
         - tests/example_tests
+        - tests/nvmath_tests/linalg/utils.py
       requires:
         - cupy
         - pip
@@ -208,6 +209,7 @@ outputs:
         - examples/fft/example*cpu_execution.py
         - examples/linalg/generic/matmul/example*cpu*.py
         - tests/example_tests
+        - tests/nvmath_tests/linalg/utils.py
       requires:
         - pip
         - pytest
@@ -219,7 +221,8 @@ outputs:
       commands:
         # - pip check
         - pytest tests/example_tests/fft_tests/ -k cpu -v -ra  # [is_gpu_available]
-        - pytest tests/example_tests/matmul_tests/ -k cpu -v -ra  # [is_gpu_available]
+        # cpu_inputs examples use CUDA execution (on CPU tensors), which needs CUDA-enabled torch
+        - pytest tests/example_tests/matmul_tests/ -k "cpu and not cpu_inputs" -v -ra  # [is_gpu_available]
     about:
       license: Apache-2.0
       license_file: LICENSE
